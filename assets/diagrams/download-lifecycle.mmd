@@ -1,0 +1,16 @@
+flowchart TD
+    Capture["Browser Intercept (prompt: true) or Manual URL"] --> Preview["prepare_download_preview()\n(No DB entry until confirmed)"]
+    Preview --> InfoDlg["Floating Download File Info (640x360)"]
+    InfoDlg -->|"Download Later"| Queue["Queued State (~/.pyidm DB)"]
+    InfoDlg -->|"Start Download"| Dispatch["DownloadManager._start_download()"]
+    Dispatch --> Policy["Apply HostThrottleCoordinator & Config Credentials"]
+    Policy --> Type{Transfer Type}
+    Type -->|"HTTP/HTTPS Resumable"| Sparse["Pre-allocate direct_download.part (FSCTL_SET_SPARSE)"]
+    Type -->|"HLS (.m3u8)"| HLS["HlsDownloader (AES-128 + FFmpeg mux)"]
+    Type -->|"DASH (.mpd)"| DASH["DashDownloader (fMP4 + FFmpeg mux)"]
+    Type -->|"FTP/FTPS or SFTP"| Proto["FtpDownloader / SftpDownloader"]
+    Sparse --> Segs["1..N SegmentDownloader Workers"]
+    Segs --> Reslice{"Idle worker & >= 2 MB left?"}
+    Reslice -->|"Yes"| Split["try_split_range()"]
+    Split --> Segs
+    Reslice -->|"All Done"| Merge["Zero-Time Move / Finalize File"]

@@ -1,0 +1,42 @@
+flowchart TB
+    subgraph BrowserEnv["Chromium Browser Environment"]
+        Tab["Web Page & HTML5 Video DOM"]
+        Content["content.js + content.css\n(In-Page Video Grabber UI)"]
+        Background["background.js\n(Manifest V3 Service Worker)"]
+        Tab <-->|"DOM Events / Media URLs"| Content
+        Content <-->|"chrome.runtime.sendMessage"| Background
+    end
+
+    subgraph WindowsOS["Windows Host & IPC"]
+        NativeHost["Native Messaging Host\n(com.pyidm.downloader)"]
+        Mutex["Win32 Named Mutex\n(Local\\PyIDM_SingleInstance_App_Mutex)"]
+        Tray["NativeSystemTray\n(Windows System Tray)"]
+    end
+
+    subgraph DesktopApp["IFD Desktop Runtime"]
+        Shell["WindowBridge\n(pywebview Edge WebView2 + Win32 ctypes)"]
+        API["APIServer\n(Flask REST + SSE 127.0.0.1:8621)"]
+        UI["React 19 UI\n(Compiled frontend/dist)"]
+        Engine["DownloadManager\n(HTTP, HLS, DASH, FTP/FTPS, SFTP, Crawler)"]
+        FFmpeg["Bundled FFmpeg\n(app/bin/ffmpeg.exe)"]
+    end
+
+    subgraph Storage["Local Storage"]
+        ConfigStore["~/.pyidm/\n(config.json & task DB)"]
+        TempStore["%TEMP%\\PyIDM_Temp\\"]
+        OutputDir["User Download Categories"]
+    end
+
+    Background -->|"Auto-wake"| NativeHost
+    NativeHost --> Mutex
+    Mutex --> Shell
+    Background -->|"HTTP /api/download"| API
+    Shell <-->|"window.pywebview.api & Win32"| UI
+    UI <-->|"HTTP REST + SSE"| API
+    API <--> Engine
+    Shell --- Tray
+    Engine <--> ConfigStore
+    Engine <--> TempStore
+    Engine --> FFmpeg
+    FFmpeg --> OutputDir
+    Engine --> OutputDir
