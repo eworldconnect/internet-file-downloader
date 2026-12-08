@@ -37,7 +37,7 @@ Watch the complete walkthrough covering real-world download behavior, full deskt
 
 | Part | Coverage | Duration | Preview / Watch |
 | :--- | :--- | :---: | :--- |
-| **Part 1 — Engine & Live Testing** | Downloading demonstration, physical testing, and engine capabilities | `4m 57s` | [![Watch Demo](https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo-Google%20Drive-1D4ED8?style=flat-square)](https://drive.google.com/file/d/1BaYDaHnxfzgYWLTs86avAZg0XiZCmlWE/view?usp=drive_link) |
+| **Part 1 — Engine & Live Testing** | Downloading demonstration, physical testing, and engine capabilities | `4m 57s` | [![Watch Demo](https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo-Google%20Drive-1D4ED8?style=flat-square)](https://drive.google.com/file/d/1suBBAfR42eF6_c9Ykj_xQ4G9NOUEcyrt/view?usp=drive_link) |
 | **Part 2 — Architecture Walkthrough** | Full application walkthrough and technical development discussion | `4m 49s` | [![Watch Walkthrough](https://img.shields.io/badge/%E2%96%B6%20Watch%20Walkthrough-YouTube-DC2626?style=flat-square)](https://youtu.be/sdGpB9UMPAI) |
 | **Part 3 — UI/UX Design Process** | Figma design system and interface creation workflow | `4m 10s` | [![Watch UI/UX Process](https://img.shields.io/badge/%E2%96%B6%20Watch%20Design-YouTube-DC2626?style=flat-square)](https://youtu.be/tLGiWXQK0os) |
 
